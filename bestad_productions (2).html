@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESTAD PRODUCTIONS | Ultimate Creative</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --paper-bg: #F4F4F0;
+            --ink-black: #111111;
+            --accent-pink: #FF3366;
+            --accent-blue: #00E5FF;
+            --accent-yellow: #FFD500;
+            --accent-purple: #B026FF;
+        }
+
+        /* Strict Centering and Overflow Control */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-black);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .heading-font { font-family: 'Playfair Display', serif; }
+
+        /* Premium Paper UI */
+        .paper-card {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-black);
+            box-shadow: 8px 8px 0px 0px var(--ink-black);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .paper-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px 0px var(--ink-black);
+        }
+
+        /* 3D Click Burst Effect */
+        .click-burst {
+            position: fixed; pointer-events: none; border-radius: 50%;
+            border: 4px solid var(--ink-black);
+            transform: translate(-50%, -50%) scale(0);
+            animation: burstAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 99999;
+        }
+        .click-particle {
+            position: fixed; pointer-events: none; width: 12px; height: 12px;
+            border: 2px solid var(--ink-black);
+            animation: particleAnim 0.6s ease-out forwards;
+            z-index: 99999;
+        }
+        @keyframes burstAnim {
+            0% { transform: translate(-50%, -50%) scale(0) rotateX(0deg); opacity: 1; border-width: 10px; }
+            100% { transform: translate(-50%, -50%) scale(4) rotateX(45deg); opacity: 0; border-width: 1px; }
+        }
+        @keyframes particleAnim {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0) rotate(180deg); opacity: 0; }
+        }
+
+        /* Floating Background Shapes */
+        .shape-container { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+        .shape { position: absolute; animation: float 6s ease-in-out infinite alternate; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-pink), #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .preserve-3d { transform-style: preserve-3d; }
+        .translate-z-50 { transform: translateZ(50px); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--paper-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--ink-black); border-radius: 4px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-[#FFD500] selection:text-black">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2"></div>
+
+    <div class="shape-container">
+        <div class="shape w-[30vw] h-[30vw] bg-[#FF3366] rounded-full blur-[100px] opacity-20 top-10 left-[-10%]"></div>
+        <div class="shape w-[40vw] h-[40vw] bg-[#00E5FF] rounded-full blur-[100px] opacity-20 bottom-[20%] right-[-10%]" style="animation-delay: -3s"></div>
+    </div>
+
+    <nav class="fixed w-full z-40 top-0 bg-white/90 backdrop-blur-md py-4 border-b-4 border-black shadow-[0_4px_0_0_rgba(0,0,0,1)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center w-full">
+            <a href="#" class="font-black text-2xl md:text-3xl tracking-tighter flex items-center gap-2">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-[#FFD500] border-2 border-black rounded-lg flex items-center justify-center -rotate-6">
+                    <i data-lucide="play" class="fill-black w-4 h-4 md:w-5 md:h-5"></i>
+                </div>
+                BESTAD<span class="text-[#FF3366]">.IN</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-bold text-sm tracking-wider uppercase">
+                <a href="#about" class="hover:text-[#00E5FF] transition-colors">About</a>
+                <a href="#services" class="hover:text-[#FF3366] transition-colors">Expertise</a>
+                <a href="#process" class="hover:text-[#FFD500] transition-colors">Process</a>
+                <a href="#gallery" class="hover:text-[#B026FF] transition-colors">Gallery</a>
+                
+                <a href="#" id="nav-whatsapp" class="bg-black text-white px-6 py-2.5 rounded-full border-2 border-black hover:bg-[#FFD500] hover:text-black transition-all">Let's Talk</a>
+            </div>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 border-2 border-black rounded-lg bg-white hover:bg-gray-100">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b-4 border-black shadow-xl">
+            <div class="flex flex-col p-4 space-y-3 font-bold uppercase text-center text-sm w-full">
+                <a href="#about" onclick="toggleMobileMenu()" class="p-3 border-2 border-transparent hover:border-black rounded-xl">About</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="p-3 border-2 border-transparent hover:border-black rounded-xl">Expertise</a>
+                <a href="#process" onclick="toggleMobileMenu()" class="p-3 border-2 border-transparent hover:border-black rounded-xl">Process</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="p-3 border-2 border-transparent hover:border-black rounded-xl">Gallery</a>
+                <a href="#" id="mobile-whatsapp" class="bg-[#FFD500] text-black p-3 rounded-xl border-2 border-black flex justify-center items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Chat Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 min-h-[90vh] flex flex-col items-center justify-center text-center w-full overflow-hidden">
+        <div class="w-full max-w-5xl mx-auto px-4 flex flex-col items-center" data-aos="zoom-in" data-aos-duration="1000">
+            <div id="display-heroBadge" class="inline-block px-4 py-2 rounded-full border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-black text-xs md:text-sm uppercase tracking-widest mb-8 -rotate-2"></div>
+            
+            <h1 class="heading-font text-5xl md:text-7xl lg:text-8xl font-black leading-[1.1] md:leading-[0.9] mb-6 text-black">
+                WE BUILD <br class="hidden md:block">
+                <span class="text-gradient">VISUAL MAGIC</span>
+            </h1>
+            
+            <p id="display-heroSubtitle" class="text-gray-700 text-base md:text-xl max-w-2xl mx-auto mb-10 font-semibold leading-relaxed px-4 text-center"></p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 w-full px-4 sm:w-auto">
+                <a href="#services" class="paper-card bg-[#00E5FF] px-8 py-4 rounded-full font-black text-lg flex items-center justify-center gap-2 hover:bg-[#FFD500] w-full sm:w-auto">
+                    Explore Services <i data-lucide="arrow-down" class="animate-bounce"></i>
+                </a>
+                <a href="#video" class="paper-card bg-white px-8 py-4 rounded-full font-black text-lg flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <i data-lucide="play-circle"></i> Showreel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="video" class="py-10 md:py-20 w-full flex flex-col items-center relative">
+        <div class="max-w-6xl w-full px-4" data-aos="fade-up">
+            <div class="preserve-3d flex justify-center w-full" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                <div class="paper-card p-2 md:p-4 rounded-2xl bg-black aspect-video w-full">
+                    <div id="youtube-container" class="w-full h-full rounded-xl overflow-hidden translate-z-50 border-2 border-white/10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 md:py-32 bg-[#FFD500] border-y-4 border-black flex flex-col items-center w-full relative">
+        <div class="max-w-7xl w-full mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-center lg:text-left">
+            <div data-aos="fade-right" class="flex flex-col items-center lg:items-start w-full">
+                <h2 class="heading-font text-4xl md:text-6xl font-black mb-6 leading-tight w-full" id="display-aboutTitle"></h2>
+                <p class="text-lg font-medium mb-8 leading-relaxed w-full" id="display-aboutDesc"></p>
+                
+                <div class="paper-card bg-white p-6 rounded-2xl inline-flex items-center justify-center lg:justify-start gap-6 w-auto mx-auto lg:mx-0">
+                    <div class="w-16 h-16 bg-[#FF3366] rounded-full border-2 border-black flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="award" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <div class="text-left">
+                        <div id="display-statsNumber" class="text-4xl font-black text-black leading-none"></div>
+                        <div id="display-statsText" class="font-bold text-gray-500 uppercase tracking-widest text-sm mt-1"></div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left" class="preserve-3d flex justify-center w-full" data-tilt data-tilt-scale="1.02">
+                <div class="paper-card p-3 bg-white rounded-3xl rotate-2 hover:rotate-0 transition-transform w-full max-w-md">
+                    <img id="display-aboutImg" src="" class="w-full aspect-square object-cover rounded-2xl border-2 border-black translate-z-50">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 md:py-32 bg-white flex flex-col items-center w-full relative">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="max-w-7xl w-full mx-auto px-4 relative z-10 flex flex-col items-center">
+            
+            <div class="text-center mb-16 md:mb-20 flex flex-col items-center w-full" data-aos="zoom-in">
+                <span class="bg-black text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border-2 border-black mb-4">What We Do</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-black text-center">OUR EXPERTISE</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
+                <div data-aos="fade-up" data-aos-delay="0" class="preserve-3d h-full w-full flex justify-center" data-tilt data-tilt-max="10">
+                    <div id="box1-color" class="paper-card p-8 rounded-3xl h-full w-full flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-2 border-black rounded-2xl flex items-center justify-center mb-6 translate-z-50"><i data-lucide="camera" class="w-8 h-8"></i></div>
+                        <h3 id="display-s1Title" class="text-2xl font-black mb-4 uppercase translate-z-50"></h3>
+                        <p id="display-s1Desc" class="font-medium text-black/80 translate-z-50 text-center"></p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="preserve-3d h-full w-full flex justify-center" data-tilt data-tilt-max="10">
+                    <div id="box2-color" class="paper-card p-8 rounded-3xl h-full w-full flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-2 border-black rounded-2xl flex items-center justify-center mb-6 translate-z-50"><i data-lucide="video" class="w-8 h-8"></i></div>
+                        <h3 id="display-s2Title" class="text-2xl font-black mb-4 uppercase translate-z-50"></h3>
+                        <p id="display-s2Desc" class="font-medium text-black/80 translate-z-50 text-center"></p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="preserve-3d h-full w-full flex justify-center" data-tilt data-tilt-max="10">
+                    <div id="box3-color" class="paper-card p-8 rounded-3xl h-full w-full flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-2 border-black rounded-2xl flex items-center justify-center mb-6 translate-z-50"><i data-lucide="briefcase" class="w-8 h-8"></i></div>
+                        <h3 id="display-s3Title" class="text-2xl font-black mb-4 uppercase translate-z-50"></h3>
+                        <p id="display-s3Desc" class="font-medium text-black/80 translate-z-50 text-center"></p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="preserve-3d h-full w-full flex justify-center" data-tilt data-tilt-max="10">
+                    <div id="box4-color" class="paper-card p-8 rounded-3xl h-full w-full flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-2 border-black rounded-2xl flex items-center justify-center mb-6 translate-z-50"><i data-lucide="smartphone" class="w-8 h-8"></i></div>
+                        <h3 id="display-s4Title" class="text-2xl font-black mb-4 uppercase translate-z-50"></h3>
+                        <p id="display-s4Desc" class="font-medium text-black/80 translate-z-50 text-center"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-20 md:py-32 bg-[#F4F4F0] border-t-4 border-black flex flex-col items-center w-full">
+        <div class="max-w-4xl w-full mx-auto px-4 flex flex-col items-center">
+            <h2 class="heading-font text-4xl md:text-5xl text-center mb-16 font-black w-full" data-aos="fade-down">HOW WE WORK</h2>
+            
+            <div class="space-y-8 w-full flex flex-col items-center">
+                <div class="paper-card bg-white p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 w-full text-center sm:text-left" data-aos="fade-right">
+                    <div class="w-16 h-16 bg-[#00E5FF] border-2 border-black rounded-full flex items-center justify-center text-2xl font-black flex-shrink-0 mx-auto sm:mx-0">1</div>
+                    <div class="w-full flex flex-col items-center sm:items-start">
+                        <h3 class="text-2xl font-black mb-2 uppercase text-center sm:text-left">Discovery & Strategy</h3>
+                        <p class="font-medium text-gray-600 text-center sm:text-left">We analyze your brand, target audience, and business goals to craft the perfect video strategy.</p>
+                    </div>
+                </div>
+                <div class="paper-card bg-white p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 w-full text-center sm:text-left" data-aos="fade-left">
+                    <div class="w-16 h-16 bg-[#FF3366] border-2 border-black rounded-full flex items-center justify-center text-2xl font-black text-white flex-shrink-0 mx-auto sm:mx-0">2</div>
+                    <div class="w-full flex flex-col items-center sm:items-start">
+                        <h3 class="text-2xl font-black mb-2 uppercase text-center sm:text-left">Production & Shooting</h3>
+                        <p class="font-medium text-gray-600 text-center sm:text-left">Lights, camera, action! Our expert crew brings the storyboard to life using top-tier cinematic gear.</p>
+                    </div>
+                </div>
+                <div class="paper-card bg-white p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 w-full text-center sm:text-left" data-aos="fade-right">
+                    <div class="w-16 h-16 bg-[#FFD500] border-2 border-black rounded-full flex items-center justify-center text-2xl font-black flex-shrink-0 mx-auto sm:mx-0">3</div>
+                    <div class="w-full flex flex-col items-center sm:items-start">
+                        <h3 class="text-2xl font-black mb-2 uppercase text-center sm:text-left">Post-Production</h3>
+                        <p class="font-medium text-gray-600 text-center sm:text-left">Editing, color grading, sound design, and VFX. We polish the asset and deliver it ready for the world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 md:py-32 bg-black text-white border-y-4 border-black flex flex-col items-center w-full relative">
+        <div class="max-w-7xl w-full mx-auto px-4 flex flex-col items-center">
+            <h2 class="heading-font text-5xl md:text-6xl text-center mb-16 font-black text-[#FFD500] w-full" data-aos="zoom-in">FEATURED GALLERY</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 w-full place-items-center">
+                <div data-aos="flip-left" class="preserve-3d w-full max-w-sm" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-72 md:h-96 transform rotate-2">
+                        <img id="display-img1" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+                <div data-aos="flip-up" data-aos-delay="100" class="preserve-3d w-full max-w-sm" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-72 md:h-96 transform -rotate-2">
+                        <img id="display-img2" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+                <div data-aos="flip-right" data-aos-delay="200" class="preserve-3d w-full max-w-sm" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-72 md:h-96 transform rotate-3">
+                        <img id="display-img3" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 border-b-8 border-black text-center w-full">
+        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col items-center">
+            <h2 class="font-black text-3xl md:text-4xl mb-6 uppercase text-center w-full">Ready to Create?</h2>
+            <a href="#" id="footer-whatsapp" target="_blank" class="inline-block paper-card bg-[#FF3366] text-white px-10 py-4 rounded-full font-black text-xl hover:bg-black transition-colors">
+                Start Your Project
+            </a>
+            <p class="mt-10 font-bold text-gray-500 text-sm w-full text-center">&copy; <span id="currentYear"></span> Bestad Productions.</p>
+        </div>
+    </footer>
+
+    <div id="login-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 w-full">
+        <div class="bg-white paper-card p-8 rounded-3xl text-center w-full max-w-sm flex flex-col items-center">
+            <div class="w-16 h-16 bg-[#FFD500] border-2 border-black rounded-full flex items-center justify-center mb-4">
+                <i data-lucide="lock" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-black text-2xl mb-2 w-full text-center">Admin Access</h3>
+            <p class="font-bold text-gray-500 text-sm mb-6 w-full text-center">Enter your password to manage site</p>
+            
+            <input type="password" id="admin-pass-input" class="w-full p-3 border-2 border-black rounded-xl text-center font-black tracking-widest mb-2 outline-none focus:bg-gray-100" placeholder="••••••••">
+            <p id="login-error" class="text-[#FF3366] font-bold text-sm hidden mb-4 w-full text-center">Incorrect Password!</p>
+            
+            <button onclick="checkAdminPassword()" class="bg-[#00E5FF] border-2 border-black px-6 py-3 rounded-xl font-black w-full hover:bg-black hover:text-[#00E5FF] transition-colors mt-4 uppercase">Unlock Panel</button>
+            <button onclick="closeLoginModal()" class="mt-4 font-bold text-gray-500 hover:text-black w-full text-center">Cancel</button>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 md:p-4 w-full">
+        <div class="bg-white w-full max-w-5xl h-[95vh] rounded-2xl md:rounded-3xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col overflow-hidden">
+            
+            <div class="p-4 md:p-6 border-b-4 border-black bg-[#FFD500] flex justify-between items-center w-full">
+                <h2 class="font-black text-lg md:text-2xl uppercase flex items-center gap-2"><i data-lucide="sliders"></i> Admin Setup</h2>
+                <button onclick="closeAdminPanel()" class="bg-white p-2 rounded-full border-2 border-black hover:scale-110"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 md:space-y-8 bg-[#F4F4F0] no-scrollbar w-full">
+                
+                <div class="bg-white p-4 md:p-6 rounded-2xl border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-lg mb-4 border-b-2 border-black pb-2 text-black flex items-center gap-2"><i data-lucide="shield"></i> Security</h3>
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Admin Panel Password</label>
+                        <input type="text" id="input-adminPassword" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm bg-gray-100">
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 md:p-6 rounded-2xl border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-lg mb-4 border-b-2 border-black pb-2 text-[#FF3366]">General & AI Settings</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div><label class="block font-bold text-sm mb-1">WhatsApp Number</label><input type="text" id="input-whatsappNumber" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                        <div><label class="block font-bold text-sm mb-1">Hero Badge</label><input type="text" id="input-heroBadge" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 mb-4">
+                        <div><label class="block font-bold text-sm mb-1">Hero Subtitle</label><textarea id="input-heroSubtitle" rows="2" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></textarea></div>
+                        <div><label class="block font-bold text-sm mb-1">YouTube Video ID</label><input type="text" id="input-youtubeId" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                    </div>
+                    <div class="space-y-4 border-t-2 border-gray-200 pt-4">
+                        <div><label class="block font-bold text-sm mb-1">AI Greeting</label><textarea id="input-aiGreeting" rows="2" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></textarea></div>
+                        <div><label class="block font-bold text-sm mb-1">AI Auto-Reply</label><textarea id="input-aiReply" rows="2" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></textarea></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 md:p-6 rounded-2xl border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-lg mb-4 border-b-2 border-black pb-2 text-[#00E5FF]">About Us</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div><label class="block font-bold text-sm mb-1">About Title</label><input type="text" id="input-aboutTitle" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                        <div><label class="block font-bold text-sm mb-1">About Desc</label><textarea id="input-aboutDesc" rows="3" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></textarea></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block font-bold text-sm mb-1">Stats No</label><input type="text" id="input-statsNumber" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                            <div><label class="block font-bold text-sm mb-1">Stats Text</label><input type="text" id="input-statsText" class="w-full p-2 border-2 border-black rounded-lg font-bold text-sm"></div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-sm mb-2">Upload About Img</label>
+                            <input type="file" id="file-aboutImg" accept="image/*" class="w-full text-xs font-bold file:bg-[#00E5FF] file:border-2 file:border-black file:px-3 file:py-1 file:rounded-full">
+                            <img id="preview-aboutImg" src="" class="mt-2 h-20 w-32 object-cover border-2 border-black rounded">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 md:p-6 rounded-2xl border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-lg mb-4 border-b-2 border-black pb-2 text-[#FFD500]">Expertise Options</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                        <div class="p-3 border-2 border-black rounded-xl bg-gray-50"><div class="flex justify-between items-center mb-2"><label class="font-bold text-xs">Box 1 Color</label><input type="color" id="input-s1Color" class="w-8 h-8 border-2 border-black"></div><input type="text" id="input-s1Title" class="w-full mb-1 p-1 border-2 border-black rounded text-xs font-bold"><textarea id="input-s1Desc" class="w-full p-1 border-2 border-black rounded text-xs" rows="2"></textarea></div>
+                        <div class="p-3 border-2 border-black rounded-xl bg-gray-50"><div class="flex justify-between items-center mb-2"><label class="font-bold text-xs">Box 2 Color</label><input type="color" id="input-s2Color" class="w-8 h-8 border-2 border-black"></div><input type="text" id="input-s2Title" class="w-full mb-1 p-1 border-2 border-black rounded text-xs font-bold"><textarea id="input-s2Desc" class="w-full p-1 border-2 border-black rounded text-xs" rows="2"></textarea></div>
+                        <div class="p-3 border-2 border-black rounded-xl bg-gray-50"><div class="flex justify-between items-center mb-2"><label class="font-bold text-xs">Box 3 Color</label><input type="color" id="input-s3Color" class="w-8 h-8 border-2 border-black"></div><input type="text" id="input-s3Title" class="w-full mb-1 p-1 border-2 border-black rounded text-xs font-bold"><textarea id="input-s3Desc" class="w-full p-1 border-2 border-black rounded text-xs" rows="2"></textarea></div>
+                        <div class="p-3 border-2 border-black rounded-xl bg-gray-50"><div class="flex justify-between items-center mb-2"><label class="font-bold text-xs">Box 4 Color</label><input type="color" id="input-s4Color" class="w-8 h-8 border-2 border-black"></div><input type="text" id="input-s4Title" class="w-full mb-1 p-1 border-2 border-black rounded text-xs font-bold"><textarea id="input-s4Desc" class="w-full p-1 border-2 border-black rounded text-xs" rows="2"></textarea></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 md:p-6 rounded-2xl border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-lg mb-4 border-b-2 border-black pb-2 text-[#B026FF]">Gallery 3D Uploads</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+                        <div><input type="file" id="file-img1" accept="image/*" class="w-full text-xs font-bold file:bg-[#FFD500] file:border-2 file:border-black file:px-2 file:py-1 file:rounded-full mb-2"><img id="preview-img1" src="" class="h-20 w-full object-cover border-2 border-black rounded"></div>
+                        <div><input type="file" id="file-img2" accept="image/*" class="w-full text-xs font-bold file:bg-[#00E5FF] file:border-2 file:border-black file:px-2 file:py-1 file:rounded-full mb-2"><img id="preview-img2" src="" class="h-20 w-full object-cover border-2 border-black rounded"></div>
+                        <div><input type="file" id="file-img3" accept="image/*" class="w-full text-xs font-bold file:bg-[#FF3366] file:border-2 file:border-black file:px-2 file:py-1 file:rounded-full mb-2"><img id="preview-img3" src="" class="h-20 w-full object-cover border-2 border-black rounded"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-4 border-t-4 border-black bg-white flex justify-end w-full">
+                <button onclick="saveAdminData()" id="publish-btn" class="bg-black text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-[#FF3366] transition-colors w-full md:w-auto justify-center">
+                    <i data-lucide="upload-cloud"></i> Publish Global
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="openLoginModal()" class="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-[100] w-12 h-12 md:w-16 md:h-16 bg-white paper-card rounded-full flex items-center justify-center hover:rotate-90 transition-transform">
+        <i data-lucide="settings" class="w-5 h-5 md:w-6 md:h-6 text-black"></i>
+    </button>
+    <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[90] flex flex-col items-end">
+        <div id="ai-chat-window" class="hidden mb-4 w-[300px] md:w-[350px] max-w-[calc(100vw-2rem)] bg-white border-4 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden origin-bottom-right transition-all transform scale-95 opacity-0 flex flex-col items-center">
+            <div class="bg-[#00E5FF] p-3 md:p-4 border-b-4 border-black flex justify-between items-center w-full">
+                <div class="flex items-center gap-2 font-black uppercase text-black text-sm md:text-base"><div class="w-2 h-2 bg-white rounded-full animate-ping"></div> AI Assistant</div>
+                <button onclick="toggleAIChat()" class="bg-white rounded-full p-1 border-2 border-black"><i data-lucide="x" class="w-4 h-4 md:w-5 md:h-5"></i></button>
+            </div>
+            <div id="chat-body" class="p-3 md:p-4 h-[250px] md:h-[300px] w-full overflow-y-auto bg-[#F4F4F0] flex flex-col gap-4 font-medium text-xs md:text-sm">
+                <div class="flex items-end gap-2 w-[90%]"><div class="w-8 h-8 rounded-full bg-[#FF3366] border-2 border-black flex items-center justify-center flex-shrink-0"><i data-lucide="bot" class="w-4 h-4 text-white"></i></div><div id="display-aiGreeting" class="bg-white border-2 border-black p-3 rounded-2xl rounded-bl-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] leading-relaxed text-left w-full"></div></div>
+            </div>
+            <div class="p-2 md:p-3 border-t-4 border-black bg-white flex gap-2 w-full">
+                <input type="text" id="ai-chat-input" placeholder="Type here..." class="flex-1 bg-gray-100 border-2 border-black rounded-xl px-3 outline-none focus:bg-white font-medium text-xs md:text-sm" onkeypress="if(event.key === 'Enter') handleUserMessage()">
+                <button onclick="handleUserMessage()" class="bg-[#FFD500] w-10 h-10 md:w-12 md:h-12 border-2 border-black rounded-xl flex items-center justify-center hover:bg-black hover:text-[#FFD500] transition-colors"><i data-lucide="send" class="w-4 h-4 md:w-5 md:h-5 ml-1"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleAIChat()" class="w-12 h-12 md:w-16 md:h-16 bg-[#FF3366] text-white border-4 border-black rounded-full flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all animate-bounce">
+            <i data-lucide="message-circle" class="w-6 h-6 md:w-8 md:h-8"></i>
+        </button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 🔴 GLOBAL PUBLISH SETTINGS (FIREBASE DATABASE) 🔴
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY", 
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        // =========================================================================
+
+        const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+        let db, contentRef;
+
+        const DEFAULT_DATA = {
+            adminPassword: "admin",
+            whatsappNumber: "918630858541",
+            heroBadge: "India's First Social Media Video Ads Creators Team",
+            heroSubtitle: "Creative, colorful, and handcrafted video production that connects with your audience and dominates the digital space.",
+            youtubeId: "4ahU9DRGMF8",
+            
+            aboutTitle: "We Don't Just Make Videos; We Build Assets.",
+            aboutDesc: "Welcome to BESTAD PRODUCTIONS. We are a passionate team of storytellers dedicated to making the ordinary extraordinary. Your brand deserves an immersive cinematic experience.",
+            statsNumber: "6500+", statsText: "Videos Created",
+            
+            aiGreeting: "Hey there! 👋 I'm the BestAd AI. How can I assist you with your creative video project today?",
+            aiReply: "That sounds like a fantastic idea! Our creative team would love to hear more about this. Click the button below to connect with our human experts directly on WhatsApp.",
+            
+            s1Title: "PRODUCT SHOOTS", s1Desc: "Cinematic commercial photography & video that makes your product irresistible.", s1Color: "#FF3366",
+            s2Title: "LIVE-ACTION", s2Desc: "Humanizing narratives with ultra-premium cinematic cameras & sets.", s2Color: "#00E5FF",
+            s3Title: "CORPORATE", s3Desc: "Elevating corporate comms into engaging digital experiences.", s3Color: "#FFD500",
+            s4Title: "SOCIAL MEDIA", s4Desc: "High-retention shorts engineered for algorithmic dominance.", s4Color: "#B026FF",
+            
+            aboutImg: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+            img1: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80",
+            img2: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=800&q=80",
+            img3: "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80"
+        };
+
+        window.appData = { ...DEFAULT_DATA };
+        window.tempImages = { aboutImg: null, img1: null, img2: null, img3: null };
+
+        async function initApp() {
+            lucide.createIcons();
+            document.getElementById('currentYear').innerText = new Date().getFullYear();
+            AOS.init({ once: false, mirror: true, offset: 50 });
+            if(window.innerWidth > 768) VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
+            
+            if(!isFirebaseConfigured) {
+                const saved = localStorage.getItem('bestad_global_data');
+                if (saved) window.appData = { ...DEFAULT_DATA, ...JSON.parse(saved) };
+                renderUI();
+            } else {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    db = getFirestore(app);
+                    contentRef = doc(db, 'websites', 'bestad-global-db', 'public', 'content');
+                    
+                    await signInAnonymously(auth);
+                    onSnapshot(contentRef, (docSnap) => {
+                        if (docSnap.exists()) window.appData = { ...DEFAULT_DATA, ...docSnap.data() };
+                        else setDoc(contentRef, DEFAULT_DATA);
+                        renderUI();
+                    });
+                } catch(e) { console.error(e); }
+            }
+            setupFileReaders();
+        }
+
+        window.renderUI = function() {
+            const d = window.appData;
+            const waUrl = `https://api.whatsapp.com/send?phone=${d.whatsappNumber}`;
+            document.getElementById('nav-whatsapp').href = waUrl;
+            document.getElementById('mobile-whatsapp').href = waUrl;
+            document.getElementById('footer-whatsapp').href = waUrl;
+            
+            document.getElementById('display-heroBadge').innerText = d.heroBadge;
+            document.getElementById('display-heroSubtitle').innerText = d.heroSubtitle;
+            document.getElementById('display-aiGreeting').innerText = d.aiGreeting;
+            
+            document.getElementById('display-aboutTitle').innerText = d.aboutTitle;
+            document.getElementById('display-aboutDesc').innerText = d.aboutDesc;
+            document.getElementById('display-statsNumber').innerText = d.statsNumber;
+            document.getElementById('display-statsText').innerText = d.statsText;
+
+            const yt = document.getElementById('youtube-container');
+            const yId = (d.youtubeId || "").match(/(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            const finalId = yId ? yId[1] : d.youtubeId;
+            if(finalId) yt.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${finalId}?rel=0&autoplay=1&mute=1&loop=1&playlist=${finalId}" frameborder="0" allowfullscreen></iframe>`;
+
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`display-s${i}Title`).innerText = d[`s${i}Title`];
+                document.getElementById(`display-s${i}Desc`).innerText = d[`s${i}Desc`];
+                document.getElementById(`box${i}-color`).style.backgroundColor = d[`s${i}Color`];
+            }
+
+            document.getElementById('display-aboutImg').src = d.aboutImg;
+            document.getElementById('preview-aboutImg').src = d.aboutImg;
+            for(let i=1; i<=3; i++) {
+                document.getElementById(`display-img${i}`).src = d[`img${i}`];
+                document.getElementById(`preview-img${i}`).src = d[`img${i}`];
+            }
+        }
+
+        // Custom Toast Notification Function (Replaces alert)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-[#FF3366] text-white px-6 py-3 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold transition-all duration-300 transform translate-x-full opacity-0 flex items-center gap-2';
+            toast.innerHTML = `<i data-lucide="alert-circle" class="w-5 h-5"></i> ${message}`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            }, 10);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Setup File Uploaders
+        function setupFileReaders() {
+            const ids = ['aboutImg', 'img1', 'img2', 'img3'];
+            ids.forEach(id => {
+                const inputEl = document.getElementById(`file-${id}`);
+                if(inputEl) {
+                    inputEl.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if(file) {
+                            if(file.size > 800000) { 
+                                showToast("Photo is too big! Please upload below 800KB for faster loading."); 
+                                return; 
+                            }
+                            const reader = new FileReader();
+                            reader.onload = function(event) {
+                                window.tempImages[id] = event.target.result;
+                                document.getElementById(`preview-${id}`).src = event.target.result;
+                            }
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+            });
+        }
+
+        window.saveAdminData = async function() {
+            const btn = document.getElementById('publish-btn');
+            btn.innerHTML = `<i data-lucide="loader" class="animate-spin"></i> Publishing...`;
+            lucide.createIcons();
+            
+            const keys = Object.keys(DEFAULT_DATA).filter(k => !['aboutImg', 'img1', 'img2', 'img3'].includes(k));
+            keys.forEach(k => {
+                const el = document.getElementById(`input-${k}`);
+                if(el) window.appData[k] = el.value;
+            });
+            ['aboutImg', 'img1', 'img2', 'img3'].forEach(id => {
+                if(window.tempImages[id]) window.appData[id] = window.tempImages[id];
+            });
+
+            if(isFirebaseConfigured && contentRef) {
+                await updateDoc(contentRef, window.appData);
+            } else {
+                localStorage.setItem('bestad_global_data', JSON.stringify(window.appData));
+                renderUI();
+            }
+            
+            btn.innerHTML = `<i data-lucide="check"></i> Published Live!`;
+            lucide.createIcons();
+            setTimeout(() => { closeAdminPanel(); btn.innerHTML = `<i data-lucide="upload-cloud"></i> Publish Global`; lucide.createIcons(); }, 1500);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+    
+    <script>
+        // --- NON-MODULE LOGIC (UI / Login / AI) ---
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+            document.getElementById('admin-pass-input').value = "";
+            document.getElementById('login-error').classList.add('hidden');
+        }
+        function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); document.getElementById('login-modal').classList.remove('flex'); }
+        
+        function checkAdminPassword() {
+            const input = document.getElementById('admin-pass-input').value;
+            if(input === window.appData.adminPassword) {
+                closeLoginModal();
+                openAdminPanel();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+        
+        function openAdminPanel() {
+            Object.keys(window.appData).forEach(key => {
+                const el = document.getElementById(`input-${key}`);
+                if(el) el.value = window.appData[key];
+            });
+            document.getElementById('admin-panel').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.add('flex');
+        }
+        function closeAdminPanel() { document.getElementById('admin-panel').classList.add('hidden'); document.getElementById('admin-panel').classList.remove('flex'); }
+
+        let isChatting = false;
+        function toggleAIChat() {
+            const chat = document.getElementById('ai-chat-window');
+            if(chat.classList.contains('hidden')) {
+                chat.classList.remove('hidden');
+                setTimeout(() => { chat.classList.remove('scale-95', 'opacity-0'); document.getElementById('ai-chat-input').focus(); }, 10);
+            } else {
+                chat.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => chat.classList.add('hidden'), 300);
+            }
+        }
+        
+        function handleUserMessage() {
+            const inputEl = document.getElementById('ai-chat-input');
+            const msg = inputEl.value.trim();
+            if(!msg || isChatting) return;
+            isChatting = true; inputEl.value = "";
+            const chatBody = document.getElementById('chat-body');
+
+            chatBody.innerHTML += `<div class="flex items-end justify-end gap-2 w-full mt-2"><div class="bg-[#00E5FF] border-2 border-black p-3 rounded-2xl rounded-br-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-w-[85%] font-bold text-black text-left">${msg}</div></div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            const typingId = "typing-" + Date.now();
+            setTimeout(() => {
+                chatBody.innerHTML += `<div id="${typingId}" class="flex items-end gap-2 w-[90%] mt-4"><div class="w-8 h-8 rounded-full bg-[#FF3366] border-2 border-black flex items-center justify-center flex-shrink-0"><i data-lucide="bot" class="w-4 h-4 text-white"></i></div><div class="bg-white border-2 border-black px-4 py-3 rounded-2xl rounded-bl-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex gap-1"><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div></div></div>`;
+                lucide.createIcons(); chatBody.scrollTop = chatBody.scrollHeight;
+            }, 500);
+
+            setTimeout(() => {
+                const tEl = document.getElementById(typingId); if(tEl) tEl.remove();
+                chatBody.innerHTML += `<div class="flex items-end gap-2 w-[95%] mt-2"><div class="w-8 h-8 rounded-full bg-[#FF3366] border-2 border-black flex items-center justify-center flex-shrink-0"><i data-lucide="bot" class="w-4 h-4 text-white"></i></div><div class="bg-white border-2 border-black p-3 rounded-2xl rounded-bl-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] leading-relaxed flex flex-col gap-3 text-left"><span class="text-black font-semibold">${window.appData.aiReply}</span><a href="https://api.whatsapp.com/send?phone=${window.appData.whatsappNumber}&text=Hi! I am coming from the AI Website Chat. My message was: ${encodeURIComponent(msg)}" target="_blank" class="bg-[#FFD500] text-black border-2 border-black px-4 py-2 rounded-xl text-center font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#FFD500] transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us</a></div></div>`;
+                lucide.createIcons(); chatBody.scrollTop = chatBody.scrollHeight; isChatting = false;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
