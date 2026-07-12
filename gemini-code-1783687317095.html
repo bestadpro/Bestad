@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESTAD PRODUCTIONS | 3D Creative Paper</title>
+    
+    <!-- Tailwind & Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- 3D Tilt & Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --paper-bg: #F4F4F0;
+            --ink-black: #1A1A1A;
+            --accent-pink: #FF3366;
+            --accent-blue: #00E5FF;
+            --accent-yellow: #FFD500;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-black);
+            overflow-x: hidden;
+            /* Subtle Paper Texture Noise */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .heading-font { font-family: 'Playfair Display', serif; }
+
+        /* 3D Paper Shadow Effect */
+        .paper-card {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-black);
+            box-shadow: 12px 12px 0px 0px var(--ink-black);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .paper-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 16px 16px 0px 0px var(--ink-black);
+        }
+
+        /* 3D Glass Paper Mix */
+        .glass-paper {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(26, 26, 26, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        /* Floating 3D Shapes */
+        .shape { position: absolute; z-index: -1; animation: float 6s ease-in-out infinite alternate; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-pink), #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .preserve-3d { transform-style: preserve-3d; }
+        .translate-z-50 { transform: translateZ(50px); }
+        
+        ::-webkit-scrollbar { display: none; } /* Clean look */
+    </style>
+</head>
+<body class="selection:bg-[#FFD500] selection:text-black">
+
+    <!-- Floating Shapes for Background -->
+    <div class="shape w-64 h-64 bg-[#FF3366] rounded-full blur-3xl opacity-20 top-10 left-[-10%]"></div>
+    <div class="shape w-80 h-80 bg-[#00E5FF] rounded-full blur-3xl opacity-20 bottom-10 right-[-10%]" style="animation-delay: -3s"></div>
+    <div class="shape w-72 h-72 bg-[#FFD500] rounded-full blur-3xl opacity-20 top-[40%] left-[30%]" style="animation-delay: -1s"></div>
+
+    <!-- Admin Settings Button (Always Visible) -->
+    <button onclick="openAdminPanel()" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-white paper-card rounded-full flex items-center justify-center hover:rotate-90 transition-transform">
+        <i data-lucide="settings" class="w-6 h-6 text-black"></i>
+    </button>
+
+    <!-- Admin CMS Panel -->
+    <div id="admin-panel" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-5xl h-[90vh] rounded-3xl border-4 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="p-6 border-b-4 border-black bg-[#FFD500] flex justify-between items-center">
+                <h2 class="font-black text-2xl uppercase tracking-wider text-black flex items-center gap-2">
+                    <i data-lucide="layout-dashboard"></i> Creative Workspace
+                </h2>
+                <button onclick="closeAdminPanel()" class="text-black hover:scale-110 transition-transform bg-white p-2 rounded-full border-2 border-black"><i data-lucide="x"></i></button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-8 space-y-10 bg-[#F4F4F0]">
+                
+                <!-- Basic Info -->
+                <div class="bg-white p-6 rounded-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-xl mb-4 border-b-2 border-black pb-2">1. Core Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-bold mb-2">Live Visitors Count</label>
+                            <input type="text" id="input-visitorCount" class="w-full p-3 border-2 border-black rounded-lg focus:outline-none focus:ring-4 focus:ring-[#FFD500] font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-2">WhatsApp Number</label>
+                            <input type="text" id="input-whatsappNumber" class="w-full p-3 border-2 border-black rounded-lg focus:outline-none focus:ring-4 focus:ring-[#00E5FF] font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expertise Colors & Text -->
+                <div class="bg-white p-6 rounded-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-xl mb-4 border-b-2 border-black pb-2">2. Services & 3D Colors</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Box 1 -->
+                        <div class="p-4 border-2 border-gray-200 rounded-xl bg-gray-50">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="font-bold text-sm text-gray-500">Box 1 (Left)</label>
+                                <input type="color" id="input-s1Color" class="w-10 h-10 cursor-pointer border-2 border-black rounded">
+                            </div>
+                            <input type="text" id="input-s1Title" class="w-full mb-2 p-2 border-2 border-gray-300 rounded focus:border-black font-bold">
+                            <textarea id="input-s1Desc" class="w-full p-2 border-2 border-gray-300 rounded focus:border-black" rows="2"></textarea>
+                        </div>
+                        <!-- Box 2 -->
+                        <div class="p-4 border-2 border-gray-200 rounded-xl bg-gray-50">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="font-bold text-sm text-gray-500">Box 2 (Right)</label>
+                                <input type="color" id="input-s2Color" class="w-10 h-10 cursor-pointer border-2 border-black rounded">
+                            </div>
+                            <input type="text" id="input-s2Title" class="w-full mb-2 p-2 border-2 border-gray-300 rounded focus:border-black font-bold">
+                            <textarea id="input-s2Desc" class="w-full p-2 border-2 border-gray-300 rounded focus:border-black" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Photo Upload (NEW) -->
+                <div class="bg-white p-6 rounded-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <h3 class="font-bold text-xl mb-4 border-b-2 border-black pb-2">3. 3D Gallery (Upload Photos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Upload 1 -->
+                        <div>
+                            <label class="block font-bold text-sm mb-2">Photo 1</label>
+                            <input type="file" id="file-img1" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-2 file:border-black file:font-bold file:bg-[#FFD500] hover:file:bg-yellow-400">
+                            <div class="mt-2 h-24 border-2 border-dashed border-gray-300 rounded overflow-hidden">
+                                <img id="preview-img1" src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <!-- Upload 2 -->
+                        <div>
+                            <label class="block font-bold text-sm mb-2">Photo 2</label>
+                            <input type="file" id="file-img2" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-2 file:border-black file:font-bold file:bg-[#00E5FF] hover:file:bg-cyan-300">
+                            <div class="mt-2 h-24 border-2 border-dashed border-gray-300 rounded overflow-hidden">
+                                <img id="preview-img2" src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <!-- Upload 3 -->
+                        <div>
+                            <label class="block font-bold text-sm mb-2">Photo 3</label>
+                            <input type="file" id="file-img3" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-2 file:border-black file:font-bold file:bg-[#FF3366] file:text-white hover:file:bg-pink-600">
+                            <div class="mt-2 h-24 border-2 border-dashed border-gray-300 rounded overflow-hidden">
+                                <img id="preview-img3" src="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Save -->
+            <div class="p-6 border-t-4 border-black bg-white flex justify-end gap-4">
+                <button onclick="saveAdminData()" class="bg-black text-white px-8 py-3 rounded-xl font-bold text-lg hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(255,51,102,1)] transition-all flex items-center gap-2">
+                    <i data-lucide="save"></i> Publish Live
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot (Floating Right) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="hidden mb-4 w-80 bg-white border-4 border-black rounded-2xl shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] overflow-hidden origin-bottom-right transition-all">
+            <div class="bg-[#00E5FF] p-4 border-b-4 border-black flex justify-between items-center">
+                <div class="flex items-center gap-2 font-black uppercase text-black">
+                    <i data-lucide="sparkles"></i> AI Assistant
+                </div>
+                <button onclick="toggleAIChat()" class="hover:bg-white rounded-full p-1 border-2 border-transparent hover:border-black"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto bg-[#F4F4F0] flex flex-col gap-3 font-medium text-sm">
+                <div class="bg-white border-2 border-black p-3 rounded-xl rounded-tl-none self-start w-[85%] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    Hey! 👋 I'm the BestAd AI. Looking to create some magic? Tell me about your project!
+                </div>
+            </div>
+            <div class="p-3 border-t-4 border-black bg-white flex gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Type here..." class="flex-1 bg-gray-100 border-2 border-black rounded-lg px-3 outline-none focus:bg-white font-medium text-sm">
+                <button onclick="sendAI()" class="bg-[#FFD500] w-10 h-10 border-2 border-black rounded-lg flex items-center justify-center hover:bg-black hover:text-[#FFD500] transition-colors"><i data-lucide="send" class="w-4 h-4 ml-1"></i></button>
+            </div>
+        </div>
+
+        <!-- Chat Toggle Button -->
+        <button onclick="toggleAIChat()" class="w-16 h-16 bg-[#FF3366] text-white border-4 border-black rounded-full flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] transition-all animate-bounce">
+            <i data-lucide="bot" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 glass-paper py-3 border-b-2 border-black/10">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="font-black text-3xl tracking-tighter flex items-center gap-2">
+                <div class="w-10 h-10 bg-[#FFD500] border-2 border-black rounded-lg flex items-center justify-center -rotate-6">
+                    <i data-lucide="play" class="fill-black w-5 h-5"></i>
+                </div>
+                BESTAD<span class="text-[#FF3366]">.IN</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-bold text-sm tracking-wider uppercase">
+                <a href="#services" class="hover:text-[#FF3366] transition-colors">Expertise</a>
+                <a href="#gallery" class="hover:text-[#00E5FF] transition-colors">Gallery</a>
+                
+                <!-- Visitor Badge -->
+                <div class="flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span>VISITS: <span id="display-visitorCount" class="text-[#FF3366]">1,204</span></span>
+                </div>
+
+                <a href="#" id="nav-whatsapp" class="bg-black text-white px-6 py-2.5 rounded-full border-2 border-black hover:bg-[#FFD500] hover:text-black transition-all">Start Project</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero (Centered & Direct Open) -->
+    <header class="relative pt-32 pb-20 min-h-[90vh] flex items-center justify-center">
+        <div class="max-w-7xl mx-auto px-6 w-full text-center">
+            
+            <div data-aos="fade-down" data-aos-duration="1000">
+                <div class="inline-block px-5 py-2 rounded-full border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold text-sm uppercase tracking-widest mb-8 -rotate-2">
+                    🔥 The Creative Agency
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-8xl lg:text-9xl font-black leading-none mb-6">
+                    WE BUILD <br>
+                    <span class="text-gradient">VISUAL MAGIC</span>
+                </h1>
+                
+                <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-medium">
+                    Creative, colorful, and handcrafted video production that connects with your audience and dominates the digital space.
+                </p>
+                
+                <div class="flex justify-center gap-6">
+                    <a href="#services" class="paper-card bg-[#00E5FF] px-8 py-4 rounded-full font-black text-lg flex items-center gap-2">
+                        Explore <i data-lucide="arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 3D Colorful Sliding Services -->
+    <section id="services" class="py-32 bg-white border-y-4 border-black relative overflow-hidden">
+        <!-- Paper Background Grid pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <h2 class="heading-font text-5xl md:text-6xl text-center mb-20 font-black" data-aos="zoom-in">OUR EXPERTISE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <!-- Box 1 (Left Slide) -->
+                <div data-aos="fade-right" data-aos-duration="1200" class="preserve-3d" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div id="box1-color" class="paper-card p-10 rounded-[2rem] h-full flex flex-col justify-center">
+                        <div class="translate-z-50 text-white mix-blend-difference">
+                            <h3 id="display-s1Title" class="text-3xl font-black mb-4 uppercase"></h3>
+                            <p id="display-s1Desc" class="text-lg font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 2 (Right Slide) -->
+                <div data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200" class="preserve-3d" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div id="box2-color" class="paper-card p-10 rounded-[2rem] h-full flex flex-col justify-center">
+                        <div class="translate-z-50 text-white mix-blend-difference">
+                            <h3 id="display-s2Title" class="text-3xl font-black mb-4 uppercase"></h3>
+                            <p id="display-s2Desc" class="text-lg font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Photo Gallery (With Upload Feature) -->
+    <section id="gallery" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-5xl md:text-6xl text-center mb-20 font-black" data-aos="fade-up">FEATURED WORK</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Photo 1 -->
+                <div data-aos="zoom-in-right" data-aos-duration="1000" class="preserve-3d" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-96 transform rotate-2">
+                        <img id="display-img1" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+                <!-- Photo 2 -->
+                <div data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="100" class="preserve-3d" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-96 transform -rotate-2">
+                        <img id="display-img2" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+                <!-- Photo 3 -->
+                <div data-aos="zoom-in-left" data-aos-duration="1000" data-aos-delay="200" class="preserve-3d" data-tilt data-tilt-scale="1.05">
+                    <div class="paper-card p-3 rounded-2xl bg-white h-96 transform rotate-3">
+                        <img id="display-img3" src="" class="w-full h-full object-cover rounded-xl translate-z-50 border-2 border-black">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Marquee -->
+    <div class="bg-[#FFD500] border-y-4 border-black py-4 overflow-hidden whitespace-nowrap">
+        <div class="inline-block animate-[marquee_20s_linear_infinite] font-black text-2xl uppercase tracking-widest">
+            <span class="mx-4">• CREATIVE PRODUCTION</span>
+            <span class="mx-4">• 3D ANIMATION</span>
+            <span class="mx-4">• COMMERCIALS</span>
+            <span class="mx-4">• CREATIVE PRODUCTION</span>
+            <span class="mx-4">• 3D ANIMATION</span>
+            <span class="mx-4">• COMMERCIALS</span>
+            <span class="mx-4">• CREATIVE PRODUCTION</span>
+            <span class="mx-4">• 3D ANIMATION</span>
+        </div>
+    </div>
+    <style>
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. DEFAULT DATA ---
+        const DEFAULT_DATA = {
+            visitorCount: "1,204",
+            whatsappNumber: "918630858541",
+            
+            s1Title: "PRODUCT SHOOTS",
+            s1Desc: "Cinematic commercial photography & video that makes your product irresistible.",
+            s2Title: "SOCIAL MEDIA",
+            s2Desc: "High-retention shorts engineered for algorithmic dominance and virality.",
+            
+            s1Color: "#FF3366", // Pink
+            s2Color: "#00E5FF", // Cyan
+
+            // Default Placeholders
+            img1: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+            img2: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80",
+            img3: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=800&q=80"
+        };
+
+        let appData = { ...DEFAULT_DATA };
+        let tempImages = { img1: null, img2: null, img3: null }; // For file uploads
+
+        // --- 2. INITIALIZATION ---
+        function initApp() {
+            lucide.createIcons();
+            AOS.init({ once: false, mirror: true });
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
+            
+            // Load LocalStorage
+            const saved = localStorage.getItem('bestad_paper3d_data');
+            if (saved) appData = { ...DEFAULT_DATA, ...JSON.parse(saved) };
+
+            // Bump visitor count
+            let countNum = parseInt(appData.visitorCount.replace(/,/g, '')) || 1204;
+            appData.visitorCount = (countNum + 1).toLocaleString();
+            localStorage.setItem('bestad_paper3d_data', JSON.stringify(appData));
+
+            setupFileReaders();
+            renderUI();
+        }
+
+        // --- 3. UI RENDERER ---
+        function renderUI() {
+            const d = appData;
+            document.getElementById('display-visitorCount').innerText = d.visitorCount;
+            document.getElementById('nav-whatsapp').href = `https://api.whatsapp.com/send?phone=${d.whatsappNumber}`;
+
+            // Services Text & Colors
+            for(let i=1; i<=2; i++) {
+                document.getElementById(`display-s${i}Title`).innerText = d[`s${i}Title`];
+                document.getElementById(`display-s${i}Desc`).innerText = d[`s${i}Desc`];
+                document.getElementById(`box${i}-color`).style.backgroundColor = d[`s${i}Color`];
+            }
+
+            // Gallery Images
+            for(let i=1; i<=3; i++) {
+                document.getElementById(`display-img${i}`).src = d[`img${i}`];
+                document.getElementById(`preview-img${i}`).src = d[`img${i}`];
+            }
+        }
+
+        // --- 4. ADMIN PANEL & UPLOADS ---
+        function openAdminPanel() {
+            Object.keys(DEFAULT_DATA).forEach(key => {
+                const el = document.getElementById(`input-${key}`);
+                if(el) el.value = appData[key];
+            });
+            document.getElementById('admin-panel').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.add('flex');
+        }
+        
+        function closeAdminPanel() {
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('flex');
+        }
+
+        // Setup File Uploaders (Converts Image to Base64 to save locally)
+        function setupFileReaders() {
+            for(let i=1; i<=3; i++) {
+                document.getElementById(`file-img${i}`).addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if(file) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            tempImages[`img${i}`] = event.target.result;
+                            document.getElementById(`preview-img${i}`).src = event.target.result;
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+
+        function saveAdminData() {
+            // Save Texts & Colors
+            const keys = ['visitorCount', 'whatsappNumber', 's1Title', 's1Desc', 's2Title', 's2Desc', 's1Color', 's2Color'];
+            keys.forEach(k => {
+                const el = document.getElementById(`input-${k}`);
+                if(el) appData[k] = el.value;
+            });
+
+            // Save Uploaded Images if any
+            for(let i=1; i<=3; i++) {
+                if(tempImages[`img${i}`]) {
+                    appData[`img${i}`] = tempImages[`img${i}`];
+                }
+            }
+
+            localStorage.setItem('bestad_paper3d_data', JSON.stringify(appData));
+            renderUI();
+            closeAdminPanel();
+        }
+
+        // --- 5. AI CHATBOT ---
+        function toggleAIChat() {
+            const chat = document.getElementById('ai-chat-window');
+            chat.classList.toggle('hidden');
+            if(!chat.classList.contains('hidden')) document.getElementById('ai-chat-input').focus();
+        }
+
+        function sendAI() {
+            const val = document.getElementById('ai-chat-input').value;
+            if(!val) return;
+            const msg = `Hi Bestad! From AI Website: "${val}"`;
+            window.open(`https://api.whatsapp.com/send?phone=${appData.whatsappNumber}&text=${encodeURIComponent(msg)}`, '_blank');
+            document.getElementById('ai-chat-input').value = "";
+            toggleAIChat();
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
