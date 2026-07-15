@@ -1,0 +1,19 @@
+{
+  "name": "bestad-productions",
+  "version": "1.0.0",
+  "description": "BESTAD PRODUCTIONS - Ultimate Creative Studio",
+  "scripts": {
+    "dev": "npx http-server -p 3000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "bestad",
+    "productions",
+    "creative"
+  ],
+  "author": "BESTAD PRODUCTIONS",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
